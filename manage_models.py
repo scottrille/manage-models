@@ -25,31 +25,45 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 USAGE = """\
-manage_models.py: keep a model library folder in sync with models.json
+Manage a library of LLM models in a folder.
 
-Usage:
-  ./manage_models.py list
+usage: ./manage_models.py [command] ... [option] 
+
+Commands:
+    list
+
         Show the models in the library: format, quantization, size, context,
         KV cache and whether each download is complete.
-  ./manage_models.py sync [NAME ...] [--verify]
+
+    sync [--verify]
+
         Make every configured model (or just NAME) complete: download models
-        that aren't there, re-download missing or wrong-sized files.
+        that aren't there, re-download missing or wrong-sized files. 
         --verify also checks every file's SHA-256 (reads it all back; slow).
-  ./manage_models.py add REPO [--name NAME] [--include PATTERN ...]
-                               [--revision REV] [--note TEXT] [--sync]
+
+    add REPO [--name NAME] [--include PATTERN ...] [--revision REV] [--note TEXT] [--sync]
+
         Add a Hugging Face repo to models.json, pinned to its latest version
         (or REV). --include limits it to matching files. --sync downloads it.
-  ./manage_models.py remove NAME [--delete]
+
+    remove NAME [--delete]
+
         Remove NAME from models.json. Its files stay unless you add --delete,
         which lists them and asks before deleting.
-  ./manage_models.py update [NAME ...] [--check]
+
+    update [NAME ...] [--check]
+
         Move configured models to their newest version on Hugging Face. Each
         new version downloads into its own folder; old versions are kept.
         --check only reports what's newer.
-  ./manage_models.py migrate [--dry-run]
+
+    migrate [--dry-run]
+
         Rename unversioned model folders (e.g. Qwen3.8-27B) to the versioned
         scheme (Qwen3.8-27B@2026-11-07-3756181).
-  ./manage_models.py path NAME
+
+    path NAME
+
         Print the folder of NAME's pinned version (used by convert_models.sh).
 
 Folders are named NAME@DATE-COMMIT: the date the version was published on
